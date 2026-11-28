@@ -204,13 +204,74 @@
         "Nachricht: " + (message || "-")
       ].join("\n");
 
-      const mailto = "mailto:" + EVENT.kontaktEmail
-        + "?subject=" + encodeURIComponent("Ticketanfrage von " + name)
-        + "&body=" + encodeURIComponent(body);
-
-      showStatus("success", "Deine E-Mail-App öffnet sich gleich mit der fertigen Anfrage – bitte dort noch absenden. Wir melden uns dann per E-Mail bei dir.");
-      window.location.href = mailto;
+      const to = EVENT.kontaktEmail;
+      const subject = "Ticketanfrage von " + name;
+      const enc = encodeURIComponent;
+      status.className = "form-status";
+      showSendOptions({
+        to, subject, body,
+        mailto: "mailto:" + to + "?subject=" + enc(subject) + "&body=" + enc(body),
+        gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to) + "&su=" + enc(subject) + "&body=" + enc(body),
+        outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=" + enc(to) + "&subject=" + enc(subject) + "&body=" + enc(body)
+      });
     });
+
+    // Auswahl, mit welchem E-Mail-Programm gesendet wird
+    function showSendOptions(m){
+      let box = document.getElementById("send-options");
+      if(!box){
+        box = document.createElement("div");
+        box.id = "send-options";
+        box.className = "send-options";
+        form.after(box);
+      }
+      box.innerHTML = `
+        <h2>Fast geschafft!</h2>
+        <p>Wähle aus, womit du deine Ticketanfrage senden möchtest. Die Nachricht ist schon fertig ausgefüllt &ndash; du musst sie nur noch abschicken.</p>
+        <div class="send-buttons">
+          <a class="btn-primary" href="${esc(m.mailto)}">E-Mail-App auf diesem Gerät</a>
+          <a class="btn-secondary" href="${esc(m.gmail)}" target="_blank" rel="noopener">Gmail</a>
+          <a class="btn-secondary" href="${esc(m.outlook)}" target="_blank" rel="noopener">Outlook.com</a>
+        </div>
+        <div class="copy-block">
+          <p class="copy-title">Anderes E-Mail-Programm (z.&nbsp;B. WEB.DE, GMX, T&#8209;Online)?</p>
+          <p>Kopiere die Nachricht und schicke sie an <strong>${esc(m.to)}</strong>:</p>
+          <pre class="copy-text">${esc("Betreff: " + m.subject + "\n\n" + m.body)}</pre>
+          <div class="send-buttons">
+            <button type="button" class="btn-secondary" data-copy="address">Adresse kopieren</button>
+            <button type="button" class="btn-secondary" data-copy="text">Nachricht kopieren</button>
+          </div>
+          <p class="copy-feedback" role="status"></p>
+        </div>`;
+      const fb = box.querySelector(".copy-feedback");
+      box.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const txt = btn.dataset.copy === "address" ? m.to : "Betreff: " + m.subject + "\n\n" + m.body;
+          copyText(txt).then(ok => {
+            fb.textContent = ok
+              ? (btn.dataset.copy === "address" ? "Adresse kopiert!" : "Nachricht kopiert – jetzt in deinem E-Mail-Programm einfügen.")
+              : "Kopieren hat nicht geklappt – bitte den Text oben markieren und kopieren.";
+          });
+        });
+      });
+      box.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function copyText(txt){
+      if(navigator.clipboard && window.isSecureContext){
+        return navigator.clipboard.writeText(txt).then(() => true, () => fallback());
+      }
+      return Promise.resolve(fallback());
+      function fallback(){
+        try{
+          const ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove(); return ok;
+        }catch(e){ return false; }
+      }
+    }
   }
 
   // ---------- Start ----------

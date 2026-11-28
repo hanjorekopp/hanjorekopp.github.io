@@ -683,6 +683,46 @@ textarea{min-height:120px; resize:vertical;}
   text-align:center;
 }
 
+/* ---------- Versand-Auswahl (Ticketformular) ---------- */
+.send-options{
+  margin:-36px auto 64px;
+  padding:30px 32px;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  background:rgba(23,11,44,0.85);
+  scroll-margin-top:20px;
+}
+.send-options h2{font-size:26px; color:var(--gold-soft);}
+.send-options p{margin:10px 0 0; font-size:15px;}
+.send-buttons{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;}
+.btn-secondary{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:48px; padding:0 22px;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold-soft);
+  font-family:inherit; font-weight:700; font-size:15px;
+  text-decoration:none; cursor:pointer;
+}
+.btn-secondary:hover{background:rgba(233,193,100,0.12); color:var(--gold-soft);}
+.copy-block{margin-top:26px; padding-top:22px; border-top:1px solid var(--card-line);}
+.copy-title{font-weight:700; color:var(--gold-soft);}
+.copy-text{
+  margin:12px 0 0; padding:14px 16px;
+  background:rgba(11,5,24,0.7);
+  border:1px solid var(--card-line);
+  border-radius:10px;
+  font-family:inherit; font-size:14px; color:var(--ink);
+  white-space:pre-wrap; word-break:break-word;
+  user-select:all;
+}
+.copy-feedback{min-height:1.4em; color:var(--gold-soft); font-weight:700;}
+@media (max-width:480px){
+  .send-options{padding:22px;}
+  .send-buttons > *{width:100%;}
+}
+
 /* ---------- Rechtstexte (Impressum, Datenschutz) ---------- */
 .legal{padding:24px 0 64px;}
 .legal h2{

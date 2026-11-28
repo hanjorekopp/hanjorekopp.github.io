@@ -4,64 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCHLAGER Benefiz-Event – Stars und Fans gegen Krebs</title>
-<meta name="description" content="Schlager-Benefiz-Event zugunsten der Deutschen Krebshilfe am 17. April 2027 im Marienhof Bochum-Wattenscheid. Die neue Website kommt bald.">
-<style>
-  :root{
-    --bg:#0b0518; --nebula:#4a1a5c; --nebula2:#2a1152;
-    --gold:#e9c164; --gold-soft:#f7e3ab; --ink:#f6f2ff; --muted:#c3b3e8;
-    --line:rgba(233,193,100,0.28);
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0; min-height:100vh;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:40px 16px;
-    background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, var(--nebula), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 85% 20%, var(--nebula2), transparent 55%),
-      var(--bg);
-    color:var(--ink);
-    font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    text-align:center;
-  }
-  h1{
-    margin:0;
-    font-family:Georgia, 'Times New Roman', serif;
-    font-weight:900;
-    font-size:clamp(48px, 13vw, 104px);
-    letter-spacing:0.03em;
-    background:linear-gradient(180deg, var(--gold-soft), #d79f36);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .sub{margin:8px 0 0; font-size:14px; letter-spacing:0.14em; color:var(--muted);}
-  .tagline{margin:16px 0 0; font-family:Georgia, serif; font-style:italic; font-size:21px; color:var(--gold-soft);}
-  .meta{
-    margin:34px auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; max-width:640px;
-  }
-  .pill{border:1px solid var(--line); border-radius:999px; padding:10px 20px; font-size:15px; background:rgba(255,255,255,0.03);}
-  .pill strong{color:var(--gold-soft);}
-  .soon{margin:40px 0 0; font-size:17px;}
-  .contact{margin:10px 0 0; color:var(--muted); font-size:15px;}
-  a{color:var(--gold-soft);}
-  a:hover{color:var(--gold);}
-  footer{margin-top:56px; font-size:13px; color:var(--muted);}
-</style>
+<meta name="description" content="Schlager-Benefiz-Event zugunsten der Deutschen Krebshilfe: Live-Acts, Moderation und ein Abend voller Musik.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <main>
-    <h1>SCHLAGER</h1>
-    <p class="sub">BENEFIZ&#8209;EVENT &nbsp;&middot;&nbsp; ZUGUNSTEN DER DEUTSCHEN KREBSHILFE</p>
-    <p class="tagline">Stars und Fans gegen Krebs.</p>
+<div id="starfield" aria-hidden="true"></div>
+<nav class="site-nav" aria-label="Hauptnavigation"><ul><li><a href="index.html" aria-current="page">Start</a></li><li><a href="tickets.html">Tickets</a></li><li><a href="rueckblick.html">Rückblick</a></li></ul></nav>
+<main>
+<header class="hero">
+  <div class="wrap">
+    <svg class="hero-title" viewBox="-30 -10 760 210" role="img" aria-label="SCHLAGER">
+      <defs>
+        <linearGradient id="goldGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f7e3ab"/>
+          <stop offset="1" stop-color="#d79f36"/>
+        </linearGradient>
+        <path id="archPath" d="M 40 170 Q 350 0 660 170" fill="none"/>
+      </defs>
+      <text text-anchor="middle"><textPath href="#archPath" startOffset="50%">SCHLAGER</textPath></text>
+    </svg>
+    <p class="hero-sub">BENEFIZ&#8209;EVENT &nbsp;&middot;&nbsp; ZUGUNSTEN DER DEUTSCHEN KREBSHILFE</p>
+    <p class="hero-tagline">Stars und Fans gegen Krebs.</p>
+    <p class="hero-live">Mehr als 5 Stunden Non&#8209;Stop Schlager&nbsp;live!</p>
 
-    <div class="meta">
-      <span class="pill"><strong>Samstag, 17. April 2027</strong></span>
-      <span class="pill">Beginn <strong>16:30 Uhr</strong></span>
-      <span class="pill">Marienhof, Günnigfelder Str. 34, Bochum&#8209;Wattenscheid</span>
+    <div class="hero-meta">
+      <span class="meta-pill"><strong data-event="datum">[Datum]</strong></span>
+      <span class="meta-pill">Beginn <strong data-event="uhrzeit">[Uhrzeit]</strong></span>
+      <span class="meta-pill" data-event="ort">[Ort]</span>
     </div>
 
-    <p class="soon">Unsere neue Website ist bald für euch da.</p>
-    <p class="contact">Fragen &amp; Ticketanfragen: <a href="mailto:starsundfans@web.de">starsundfans@web.de</a></p>
-  </main>
-  <footer>&copy; 2026 &middot; Benefiz-Event zugunsten der Deutschen Krebshilfe</footer>
+    <div class="hero-cta">
+      <a class="btn-primary" href="tickets.html">Tickets anfragen</a>
+      <span class="ticket-note">Sitzplatz <strong data-event="preisSitzplatz">[Preis]</strong> &nbsp;&middot;&nbsp; Stehplatz <strong data-event="preisStehplatz">[Preis]</strong></span>
+    </div>
+    <p class="no-box-office">Nur im Vorverkauf &ndash; keine Abendkasse!</p>
+  </div>
+</header>
+
+<section id="guter-zweck">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Alles für den guten Zweck</h2>
+      <p>Die <strong>gesamten Einnahmen aus dem Ticketverkauf</strong> und der <strong>Gewinn aus Speisen und Getränken</strong> werden an die <strong>Deutsche&nbsp;Krebshilfe</strong> gespendet.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="cause-grid">
+      <div class="cause-card">
+        <svg class="cause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+        <h3>Tickets</h3>
+        <p>Jeder Euro aus dem Ticketverkauf geht direkt an die Deutsche Krebshilfe.</p>
+      </div>
+      <div class="cause-card">
+        <svg class="cause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3v8a2 2 0 0 0 2 2v8"/><path d="M9 3v6a2 2 0 0 1-2 2"/><path d="M7 3v5"/><path d="M14 3h6l-1 7a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2Z"/><path d="M17 12v9M15 21h4"/></svg>
+        <h3>Essen &amp; Trinken</h3>
+        <p>Essen und Getränke können vor Ort erworben werden. Der Gewinn wird komplett gespendet.</p>
+      </div>
+      <div class="cause-card">
+        <svg class="cause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <h3>Spenden vor Ort</h3>
+        <p>Wer möchte, kann am Abend zusätzlich direkt vor Ort spenden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="moderation">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Moderation</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="people-grid small" id="hosts-grid"></div>
+  </div>
+</section>
+
+<section id="lineup">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Line-up</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="people-grid" id="lineup-grid"></div>
+  </div>
+</section>
+
+<p class="presented">
+  präsentiert von: <strong data-event="praesentiertVon">[Name/Team]</strong>
+  &nbsp;in Kooperation mit&nbsp; <strong data-event="kooperation">[Partner]</strong>
+</p>
+
+<section id="facebook" class="fb-section">
+  <div class="wrap">
+    <div class="fb-box">
+      <svg class="fb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1Z"/></svg>
+      <div>
+        <h2>Immer aktuell auf Facebook</h2>
+        <p>Neuigkeiten, Infos zu den Künstlern und alles rund um den Abend posten wir auf unserer Facebook-Seite.</p>
+      </div>
+      <a class="btn-primary" data-social="facebook" href="https://www.facebook.com/profile.php?id=61596370866338" target="_blank" rel="noopener">Zur Facebook-Seite</a>
+    </div>
+  </div>
+</section>
+
+<section id="partner">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mit Unterstützung von</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="partner-list" id="partner-list"></div>
+    <div class="video-partner">
+      <a class="video-partner-logo" href="https://peakframe.de" target="_blank" rel="noopener" aria-label="peakframe – zur Website">
+        <img src="assets/img/partner/peakframe.png" alt="" class="pf-symbol"><span class="pf-wordmark">peakframe</span>
+      </a>
+      <div class="video-partner-text">
+        <p class="vp-label">Video &amp; Website</p>
+        <p><strong class="pf-name">peakframe</strong> unterstützt das Schlager-Benefiz-Event mit Videoaufnahmen und dem Aufbau dieser Website.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="foot-social">
+    <a data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+    </a>
+    <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>
+    </a>
+    <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1Z"/></svg>
+    </a>
+    <a data-mailto data-keep-text href="#" aria-label="E-Mail schreiben">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    </a>
+  </div>
+  <div class="foot-legal">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </div>
+  <p>&copy; <span data-year></span> &middot; Benefiz-Event zugunsten der Deutschen Krebshilfe</p>
+</footer>
+<script src="assets/js/daten.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
